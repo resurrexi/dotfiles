@@ -245,9 +245,9 @@ require("lazy").setup({
       'MeanderingProgrammer/render-markdown.nvim',
       dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' },
       opts = {
-        file_types = { "markdown", "Avante" },
+        file_types = { "markdown" },
       },
-      ft = { "markdown", "Avante" },
+      ft = { "markdown" },
   },
   {
     "zk-org/zk-nvim",
@@ -264,48 +264,4 @@ require("lazy").setup({
       }
     },
   {{- end }}
-
-  -- Language support
-  {
-    "yetone/avante.nvim",
-    build = vim.fn.has("win32") ~= 0
-        and "powershell -ExecutionPolicy Bypass -File Build.ps1 -BuildFromSource false"
-        or "make",
-    event = "VeryLazy",
-    version = false, -- Never set this value to "*"! Never!
-    ---@module 'avante'
-    ---@type avante.Config
-    opts = {
-      instructions_file = "AGENTS.md",
-      -- for example
-      provider = "openrouter",
-      providers = {
-        openrouter = {
-          __inherited_from = 'openai',
-          endpoint = 'https://openrouter.ai/api/v1',
-          api_key_name = "OPENROUTER_API_KEY",
-          model = 'z-ai/glm-5.3-flash',
-        }
-      },
-      selector = {
-        ---@alias avante.SelectorProvider "native" | "fzf_lua" | "mini_pick" | "snacks" | "telescope" | fun(selector: avante.ui.Selector): nil
-        ---@type avante.SelectorProvider
-        provider = "fzf_lua",
-        provider_opts = {},
-        exclude_auto_select = {}, -- List of items to exclude from auto selection
-      },
-      behaviour = {
-        auto_approve_tool_permissions = true, -- Auto-approve all tools (no prompts)
-      },
-    },
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-      "MunifTanjim/nui.nvim",
-      { "ColinKennedy/mega.cmdparse", dependencies = { "ColinKennedy/mega.logging" } },
-      --- The below dependencies are optional,
-      "hrsh7th/nvim-cmp", -- autocompletion for avante commands and mentions
-      "ibhagwan/fzf-lua", -- for file_selector provider fzf
-      "nvim-tree/nvim-web-devicons", -- or echasnovski/mini.icons
-    },
-  },
 })
