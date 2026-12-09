@@ -110,7 +110,6 @@ DISABLE_AUTO_UPDATE="true"
 # INSTRUCTIONS FOR CHEZMOI
 # If custom plugin, add it via .chezmoiexternal.toml
 plugins=(
-    asdf
     fzf
     fzf-tab
     zsh-autosuggestions
@@ -266,3 +265,10 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 
 # Pi
 export PATH="$HOME/.asdf/installs/nodejs/.npm/bin:$PATH"
+
+# Added by Antigravity CLI installer
+export PATH="$HOME/.local/bin:$PATH"
+
+export NVM_DIR="$HOME/.config/nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
